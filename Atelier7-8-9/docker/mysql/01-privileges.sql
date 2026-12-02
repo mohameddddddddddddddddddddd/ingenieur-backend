@@ -1,0 +1,4 @@
+GRANT ALL PRIVILEGES ON *.* TO 'sangconnect'@'%';
+FLUSH PRIVILEGES;
+
+CREATE DATABASE IF NOT EXISTS sangconnect_test;

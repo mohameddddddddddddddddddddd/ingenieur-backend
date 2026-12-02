@@ -1,0 +1,21 @@
+{
+  "name": "sangconnect-atelier4",
+  "version": "1.0.0",
+  "description": "Atelier 4 - Validation avec Zod et gestion centralisée des erreurs",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "demo:zod": "node src/demo-zod.js"
+  },
+  "author": "Mohamed Ben Cheikh",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

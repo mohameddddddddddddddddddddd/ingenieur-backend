@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Donneur {
+  id            Int      @id @default(autoincrement())
+  nom           String   @db.VarChar(100)
+  prenom        String   @db.VarChar(100)
+  email         String   @unique @db.VarChar(191)
+  telephone     String   @db.VarChar(20)
+  groupeSanguin String   @db.VarChar(3)
+  createdAt     DateTime @default(now())
+
+  dons Don[]
+
+  @@map("donneurs")
+}
+
+model Centre {
+  id        Int      @id @default(autoincrement())
+  nom       String   @db.VarChar(150)
+  ville     String   @db.VarChar(100)
+  adresse   String   @db.VarChar(255)
+  telephone String   @db.VarChar(20)
+  createdAt DateTime @default(now())
+
+  dons Don[]
+
+  @@map("centres")
+}
+
+model Don {
+  id      Int      @id @default(autoincrement())
+  dateDon DateTime @default(now())
+  volume  Int
+
+  donneurId Int
+  donneur   Donneur @relation(fields: [donneurId], references: [id], onDelete: Restrict)
+
+  centreId Int
+  centre   Centre @relation(fields: [centreId], references: [id], onDelete: Restrict)
+
+  @@index([dateDon])
+  @@map("dons")
+}

@@ -1,0 +1,13 @@
+{
+  "name": "sangconnect-atelier1",
+  "version": "1.0.0",
+  "description": "Atelier 1 - Serveur HTTP natif Node.js pour SangConnect",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "author": "Mohamed Ben Cheikh",
+  "license": "ISC"
+}
